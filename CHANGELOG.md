@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.71.1 - 2026-12-02
+
+- Mobile: themed banner now uses a theme-coloured offer strip on top with the art centred above the title (replaces the side-by-side layout).
+
 ## v1.71.0 - 2026-12-02
 
 - Mobile: themed banner redesigned. Art sits left of the text and the offer is a theme-coloured bar at the bottom with a larger, bolder discount badge (all themes).
