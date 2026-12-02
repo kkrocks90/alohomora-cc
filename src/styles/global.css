@@ -6213,15 +6213,25 @@ html .theme-hero-art.theme-hero-lantern { align-self: start !important; margin-t
 .art-beat { transform-box: fill-box; transform-origin: 50% 50%; animation: cc-beat 1.6s ease-in-out infinite; }
 @keyframes cc-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.08); } 30% { transform: scale(1); } }
 @media (max-width: 620px) {
-  .theme-hero-offer { margin: -1.5rem -1.25rem 0; flex-direction: column; text-align: center; gap: 8px; }
   .theme-hero-art svg { width: 40px; }
-  .theme-hero-offer { padding: 26px 56px 12px; }
-  .theme-hero-banner { position: relative; }
-  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-art.theme-hero-lantern { display: block; position: static; grid-column: 1; grid-row: 2; margin: 0 !important; padding-top: 14px; width: 38px; }
-  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-art.theme-hero-lantern svg { width: 38px; }
-  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-copy { grid-row: 2; padding-top: 0.6rem; }
-  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-lantern-left { justify-self: start; }
-  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-lantern-right { justify-self: end; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) { grid-template-columns: 64px 1fr; column-gap: 12px; padding: 1.25rem 1.25rem 0; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-art.theme-hero-lantern-left { display: block; position: static; grid-column: 1; grid-row: 1; justify-self: start; margin: 6px 0 0 !important; width: 64px; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-art.theme-hero-lantern-left svg { width: 64px; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-lantern-right { display: none; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-copy { grid-column: 2; grid-row: 1; padding: 0; text-align: left; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-copy h2 { font-size: 1.7rem; margin: .1rem 0 .4rem; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-copy p:not(.theme-hero-kicker) { margin: 0 0 .7rem; font-size: .88rem; max-width: none; }
+  html .theme-hero-banner:has(.theme-hero-offer:not([hidden])) .theme-hero-cta { padding: 10px 20px; font-size: .9rem; }
+  .theme-hero-offer {
+    grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; justify-content: flex-start; gap: 12px; text-align: left;
+    margin: 1.1rem -1.25rem 0; padding: 14px 16px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--hero-accent) 30%, transparent), color-mix(in srgb, var(--hero-accent) 10%, transparent));
+    border-top: 1px solid color-mix(in srgb, var(--hero-accent) 45%, transparent);
+    color: var(--hero-accent);
+  }
+  .theme-hero-offer-pct { padding: 8px 14px; font-size: 22px; line-height: 1; letter-spacing: .01em; background: var(--hero-accent); color: var(--hero-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hero-accent) 30%, transparent), 0 4px 14px rgb(0 0 0 / 30%); }
+  .theme-hero-offer-copy strong { font-family: var(--serif); font-size: 16px; line-height: 1.25; color: var(--hero-accent); }
+  .theme-hero-offer-copy small { font-size: 12px; font-weight: 500; opacity: .9; margin-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .theme-hero-art svg, .art-rain path, .art-twinkle, .art-sway, .art-beat { animation: none !important; }
