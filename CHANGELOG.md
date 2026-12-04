@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.71.4 - 2026-12-04
+
+- Admin: the order's Share on WhatsApp message now includes the customer's mobile number and a cleaner, emoji-structured layout.
+
 ## v1.71.3 - 2026-12-04
 
 - Removed the automated WhatsApp order alerts (Wassi). Order emails are unchanged; wa.me chat links stay.

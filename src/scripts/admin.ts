@@ -121,20 +121,22 @@ function formatDeliveryAddress(order: Pick<AdminOrder, "deliveryAddress" | "city
 }
 
 function orderShareText(order: AdminOrder) {
-  const lines = [`*Order ${order.orderId}*`, "", "*Items*"];
+  const lines = [`🍫 *Chocolate Circle* · Order *${order.orderId}*`, "━━━━━━━━━━━━━━━━", "", "📦 *Items*"];
   order.items.forEach((item, index) => {
-    lines.push(`${index + 1}. ${item.name} x ${item.quantity}`);
-    if (item.flavour) lines.push(`   Flavour: ${item.flavour}`);
-    if (item.wrapper) lines.push(`   Wrapper: ${item.wrapper}`);
-    (item.custom ?? []).forEach((answer) => lines.push(`   ${answer.label}: ${answer.value}`));
+    lines.push(`${index + 1}. ${item.name} × ${item.quantity}`);
+    if (item.flavour) lines.push(`    • Flavour: ${item.flavour}`);
+    if (item.wrapper) lines.push(`    • Wrapper: ${item.wrapper}`);
+    (item.custom ?? []).forEach((answer) => lines.push(`    • ${answer.label}: ${answer.value}`));
   });
   const extras = order.customFields ?? [];
   if (extras.length > 0) {
-    lines.push("", "*Customisation*");
-    extras.forEach((answer) => lines.push(`${answer.label}: ${answer.value}`));
+    lines.push("", "✨ *Customisation*");
+    extras.forEach((answer) => lines.push(`• ${answer.label}: ${answer.value}`));
   }
-  lines.push("", "*Delivery*", `Name: ${order.customerName}`, `Address: ${formatDeliveryAddress(order)}`, `Method: ${order.deliveryMethod}`);
-  if (order.eventDate) lines.push(`Event date: ${new Date(`${order.eventDate}T00:00:00`).toLocaleDateString("en-IN", { dateStyle: "medium" })}`);
+  lines.push("", "🚚 *Delivery*", `👤 ${order.customerName}`);
+  if (order.customerPhone) lines.push(`📞 ${order.customerPhone}`);
+  lines.push(`📍 ${formatDeliveryAddress(order)}`, `🛵 ${order.deliveryMethod}`);
+  if (order.eventDate) lines.push(`📅 Needed by: ${new Date(`${order.eventDate}T00:00:00`).toLocaleDateString("en-IN", { dateStyle: "medium" })}`);
   return lines.join("\n");
 }
 
