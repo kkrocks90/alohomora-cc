@@ -1,6 +1,6 @@
 import { getImage } from "astro:assets";
 import { productGallery } from "../lib/product-images";
-import products from "../data/products.json";
+import { products } from "../lib/products";
 
 // Maps each bundled product photo name to its optimised URL so the admin screens can show photos.
 export async function GET() {

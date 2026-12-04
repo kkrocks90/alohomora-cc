@@ -1,4 +1,4 @@
-import products from "../data/products.json";
+import { products } from "../lib/products";
 
 const staticPaths = [
   "/",

@@ -1,4 +1,4 @@
-import products from "../data/products.json";
+import { products } from "../lib/products";
 import hiddenCategories from "../data/hidden-categories.json";
 
 export function GET({ site }: { site: URL }) {

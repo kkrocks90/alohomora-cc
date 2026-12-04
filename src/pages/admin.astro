@@ -1,7 +1,9 @@
 ---
 import AdminLayout from "../layouts/AdminLayout.astro";
 import StateSelect from "../components/StateSelect.astro";
+import { THEMES } from "../config/theme";
 
+const seasons = Object.values(THEMES).filter((entry) => entry.id !== "default");
 const checkoutApiUrl = import.meta.env.PUBLIC_CHECKOUT_API_URL?.trim() ?? "";
 ---
 
@@ -459,6 +461,12 @@ const checkoutApiUrl = import.meta.env.PUBLIC_CHECKOUT_API_URL?.trim() ?? "";
                 <div class="apf-flavour-list" id="admin-product-flavours"></div>
               </fieldset>
               <label>Also show in <small>other categories, comma separated</small><input name="extraTags" /></label>
+              <label>Season <small>seasonal products are sold only while that theme is live</small>
+                <select name="season">
+                  <option value="">All year</option>
+                  {seasons.map((entry) => <option value={entry.id}>{entry.label}</option>)}
+                </select>
+              </label>
               <div class="apf-toggles">
                 <label class="apf-toggle"><input name="active" type="checkbox" checked /><span><strong>Visible to customers</strong><small>Turn off to hide it from the shop</small></span></label>
                 <label class="apf-toggle"><input name="featured" type="checkbox" /><span><strong>Feature on home page</strong><small>Shown in the featured slider</small></span></label>

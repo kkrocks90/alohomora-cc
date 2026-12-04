@@ -14,6 +14,7 @@ interface CatalogueProduct {
   featured: boolean;
   customizable?: boolean;
   active: boolean;
+  season?: string;
 }
 
 interface Deps {
@@ -185,14 +186,14 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
     renderFlavours([]);
     field<HTMLInputElement>("active").checked = true;
     field<HTMLInputElement>("customizable").checked = true;
+    field<HTMLSelectElement>("season").value = "";
     heading.textContent = "Add a product";
     submit.textContent = "Add product";
     cancel.hidden = true;
     renderPhotos();
   }
 
-  function startEdit(product: CatalogueProduct) {
-    editingId = product.id;
+  function fillForm(product: CatalogueProduct) {
     field<HTMLInputElement>("name").value = product.name;
     field<HTMLTextAreaElement>("description").value = product.description;
     field<HTMLInputElement>("price").value = String(product.price);
@@ -205,13 +206,34 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
     field<HTMLInputElement>("featured").checked = product.featured;
     field<HTMLInputElement>("customizable").checked = product.customizable !== false;
     field<HTMLInputElement>("active").checked = product.active;
+    field<HTMLSelectElement>("season").value = product.season ?? "";
     images = [...product.images];
+  }
+
+  function startEdit(product: CatalogueProduct) {
+    editingId = product.id;
+    fillForm(product);
     heading.textContent = `Edit ${product.name}`;
     submit.textContent = "Save changes";
     cancel.hidden = false;
     renderPhotos();
     form.scrollIntoView({ behavior: "smooth", block: "start" });
     field<HTMLInputElement>("name").focus({ preventScroll: true });
+  }
+
+  // Copies a product into the form as a new one so only the name, photo and season need changing.
+  function startDuplicate(product: CatalogueProduct) {
+    editingId = null;
+    fillForm(product);
+    field<HTMLInputElement>("name").value = `${product.name} (copy)`;
+    heading.textContent = `Duplicate ${product.name}`;
+    submit.textContent = "Add as new product";
+    cancel.hidden = false;
+    renderPhotos();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    field<HTMLInputElement>("name").focus({ preventScroll: true });
+    field<HTMLInputElement>("name").select();
+    setStatus("Change the name, photo and season, then save.");
   }
 
   function renderList() {
@@ -235,14 +257,19 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
       title.textContent = product.name;
       const meta = document.createElement("span");
       const photoCount = product.images.length;
-      meta.textContent = `₹${product.price} · ${product.tag} · ${photoCount} photo${photoCount === 1 ? "" : "s"}${product.active ? "" : " · Hidden"}`;
+      meta.textContent = `₹${product.price} · ${product.tag} · ${photoCount} photo${photoCount === 1 ? "" : "s"}${product.season ? ` · Seasonal: ${product.season}` : ""}${product.active ? "" : " · Hidden"}`;
       info.append(title, meta);
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "button button-secondary admin-product-edit";
       edit.textContent = "Edit";
       edit.addEventListener("click", () => startEdit(product));
-      card.append(thumb, info, edit);
+      const duplicate = document.createElement("button");
+      duplicate.type = "button";
+      duplicate.className = "button button-secondary admin-product-edit";
+      duplicate.textContent = "Duplicate";
+      duplicate.addEventListener("click", () => startDuplicate(product));
+      card.append(thumb, info, edit, duplicate);
       list.append(card);
     }
   }
@@ -293,6 +320,7 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
       featured: field<HTMLInputElement>("featured").checked,
       customizable: field<HTMLInputElement>("customizable").checked,
       active: field<HTMLInputElement>("active").checked,
+      season: field<HTMLSelectElement>("season").value,
     };
     submit.disabled = true;
     try {

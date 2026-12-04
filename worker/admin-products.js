@@ -62,6 +62,7 @@ export function parseProductInput(body, env) {
     featured: body?.featured === true,
     customizable: body?.customizable !== false,
     active: body?.active !== false,
+    season: optionalText(body?.season, 40, "season"),
   };
 }
 
@@ -143,6 +144,7 @@ function productBindings(product) {
     product.featured ? 1 : 0,
     product.customizable ? 1 : 0,
     product.active ? 1 : 0,
+    product.season,
   ];
 }
 
@@ -167,9 +169,9 @@ export async function createAdminProduct(request, env) {
     await env.ORDERS_DB
       .prepare(
         `INSERT INTO products (name, description, price, image, images, tag, extra_tags, pack_size,
-                               dimensions, weight, flavours, featured, customizable, active,
+                               dimensions, weight, flavours, featured, customizable, active, season,
                                product_id, sort_order, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(...productBindings(product), productId, (last?.max_sort ?? 0) + 1, new Date().toISOString())
       .run();
@@ -199,7 +201,7 @@ export async function updateAdminProduct(request, env) {
     const updated = await env.ORDERS_DB
       .prepare(
         `UPDATE products SET name = ?, description = ?, price = ?, image = ?, images = ?, tag = ?, extra_tags = ?,
-                pack_size = ?, dimensions = ?, weight = ?, flavours = ?, featured = ?, customizable = ?, active = ?, updated_at = ?
+                pack_size = ?, dimensions = ?, weight = ?, flavours = ?, featured = ?, customizable = ?, active = ?, season = ?, updated_at = ?
          WHERE product_id = ?`,
       )
       .bind(...productBindings(product), new Date().toISOString(), productId)

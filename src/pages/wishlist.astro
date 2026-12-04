@@ -1,7 +1,7 @@
 ---
 import ProductCard from "../components/ProductCard.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import products from "../data/products.json";
+import { products } from "../lib/products";
 import { resolveImage } from "../lib/product-images";
 
 const base = import.meta.env.BASE_URL;

@@ -5,6 +5,12 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.72.0 - 2026-12-04
+
+- Seasonal products: a product can be tied to a season (theme). It is sold on the storefront only while that theme is live, and hidden otherwise.
+- Admin: new **Season** option on the product form and a **Duplicate** button that copies a product so only the name, photo and season need changing.
+- Needs D1 migration 0026 (adds products.season).
+
 ## v1.71.6 - 2026-12-04
 
 - Mobile: themed hero banner with no live offer now shows a single centred cloud/art above the title instead of two clipped corner clouds.

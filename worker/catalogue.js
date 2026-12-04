@@ -82,6 +82,7 @@ export function rowToProduct(row) {
     flavours: parse(row.flavours),
     featured: row.featured === 1,
     active: row.active === 1,
+    season: row.season ?? "",
     sortOrder: row.sort_order,
   };
   const extraTags = parse(row.extra_tags);
@@ -89,6 +90,7 @@ export function rowToProduct(row) {
   if (row.dimensions) product.dimensions = row.dimensions;
   if (row.weight) product.weight = row.weight;
   if (row.customizable === 0) product.customizable = false;
+  if (!product.season) delete product.season;
   return withImages(product);
 }
 
@@ -96,7 +98,7 @@ export async function loadAllProductRows(database) {
   const { results } = await database
     .prepare(
       `SELECT product_id, name, description, price, image, images, tag, extra_tags, pack_size, dimensions, weight, flavours,
-              featured, customizable, active, sort_order
+              featured, customizable, active, season, sort_order
        FROM products ORDER BY sort_order, rowid`,
     )
     .all();
