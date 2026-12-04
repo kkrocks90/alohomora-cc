@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.72.1 - 2026-12-04
+
+- Admin: the product Duplicate action is now a compact copy icon next to Edit (also on mobile).
+
 ## v1.72.0 - 2026-12-04
 
 - Seasonal products: a product can be tied to a season (theme). It is sold on the storefront only while that theme is live, and hidden otherwise.

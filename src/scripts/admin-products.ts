@@ -266,10 +266,16 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
       edit.addEventListener("click", () => startEdit(product));
       const duplicate = document.createElement("button");
       duplicate.type = "button";
-      duplicate.className = "button button-secondary admin-product-edit";
-      duplicate.textContent = "Duplicate";
+      duplicate.className = "button button-secondary admin-product-duplicate";
+      duplicate.setAttribute("aria-label", `Duplicate ${product.name}`);
+      duplicate.title = "Duplicate";
+      duplicate.innerHTML =
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
       duplicate.addEventListener("click", () => startDuplicate(product));
-      card.append(thumb, info, edit, duplicate);
+      const actions = document.createElement("div");
+      actions.className = "admin-product-actions";
+      actions.append(edit, duplicate);
+      card.append(thumb, info, actions);
       list.append(card);
     }
   }
