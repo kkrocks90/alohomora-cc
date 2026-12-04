@@ -128,7 +128,9 @@ function orderShareText(order: AdminOrder) {
     if (item.wrapper) lines.push(`    • Wrapper: ${item.wrapper}`);
     (item.custom ?? []).forEach((answer) => lines.push(`    • ${answer.label}: ${answer.value}`));
   });
-  const extras = order.customFields ?? [];
+  const allExtras = order.customFields ?? [];
+  const dateExtra = allExtras.find((answer) => /event\s*date|needed by/i.test(answer.label));
+  const extras = allExtras.filter((answer) => answer !== dateExtra);
   if (extras.length > 0) {
     lines.push("", "✨ *Customisation*");
     extras.forEach((answer) => lines.push(`• ${answer.label}: ${answer.value}`));
@@ -136,7 +138,8 @@ function orderShareText(order: AdminOrder) {
   lines.push("", "🚚 *Delivery*", `👤 ${order.customerName}`);
   if (order.customerPhone) lines.push(`📞 ${order.customerPhone}`);
   lines.push(`📍 ${formatDeliveryAddress(order)}`, `🛵 ${order.deliveryMethod}`);
-  if (order.eventDate) lines.push(`📅 Needed by: ${new Date(`${order.eventDate}T00:00:00`).toLocaleDateString("en-IN", { dateStyle: "medium" })}`);
+  const eventDate = order.eventDate ? new Date(`${order.eventDate}T00:00:00`).toLocaleDateString("en-IN", { dateStyle: "medium" }) : dateExtra?.value;
+  if (eventDate) lines.push(`📅 *Event date: ${eventDate}*`);
   return lines.join("\n");
 }
 
