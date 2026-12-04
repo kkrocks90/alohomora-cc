@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.71.6 - 2026-12-04
+
+- Mobile: themed hero banner with no live offer now shows a single centred cloud/art above the title instead of two clipped corner clouds.
+
 ## v1.71.5 - 2026-12-04
 
 - Admin: WhatsApp order share no longer lists the event date under Customisation; it is shown once, in bold, under Delivery.

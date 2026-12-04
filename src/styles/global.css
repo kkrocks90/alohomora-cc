@@ -6229,6 +6229,13 @@ html .theme-hero-art.theme-hero-lantern { align-self: start !important; margin-t
   .theme-hero-offer-copy strong { font-family: var(--serif); font-size: 16px; line-height: 1.25; color: var(--hero-accent); }
   .theme-hero-offer-copy small { font-size: 12px; font-weight: 500; opacity: .9; margin-top: 2px; }
 }
+@media (max-width: 620px) {
+  html .theme-hero-banner:not(:has(.theme-hero-offer:not([hidden]))) { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 1.5rem; }
+  html .theme-hero-banner:not(:has(.theme-hero-offer:not([hidden]))) .theme-hero-art.theme-hero-lantern-left { display: block; position: static; grid-column: 1; grid-row: 2; justify-self: center; margin: 0 0 8px !important; width: 56px; }
+  html .theme-hero-banner:not(:has(.theme-hero-offer:not([hidden]))) .theme-hero-art.theme-hero-lantern-left svg { width: 56px; }
+  html .theme-hero-banner:not(:has(.theme-hero-offer:not([hidden]))) .theme-hero-lantern-right { display: none; }
+  html .theme-hero-banner:not(:has(.theme-hero-offer:not([hidden]))) .theme-hero-copy { grid-column: 1; grid-row: 3; padding: 0; text-align: center; }
+}
 @media (prefers-reduced-motion: reduce) {
   .theme-hero-art svg, .art-rain path, .art-twinkle, .art-sway, .art-beat { animation: none !important; }
 }
