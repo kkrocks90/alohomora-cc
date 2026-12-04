@@ -91,13 +91,17 @@ async function sendWhatsApp(env, phone, message) {
   const to = whatsappNumber(phone);
   if (!to || typeof env.WASSI_API_KEY !== "string" || !env.WASSI_API_KEY) return;
   const base = (typeof env.WASSI_API_URL === "string" && env.WASSI_API_URL) || "https://api.wassi.chat";
+  const device = typeof env.WASSI_DEVICE === "string" ? env.WASSI_DEVICE.trim() : "";
   try {
     const response = await fetch(`${base.replace(/\/+$/, "")}/v1/messages`, {
       method: "POST",
       headers: { Token: env.WASSI_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ phone: to, message }),
+      body: JSON.stringify({ phone: to, message, ...(device ? { device } : {}) }),
     });
-    if (!response.ok) console.error("The WhatsApp provider returned status", response.status);
+    if (!response.ok) {
+      const detail = (await response.text().catch(() => "")).slice(0, 300);
+      console.error("The WhatsApp provider returned status", response.status, detail);
+    }
   } catch (error) {
     console.error("Could not send a WhatsApp message.", error);
   }

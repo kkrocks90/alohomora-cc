@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.71.2 - 2026-12-04
+
+- WhatsApp: log the provider's error response and support an optional WASSI_DEVICE var, to diagnose missing order alerts.
+
 ## v1.71.1 - 2026-12-02
 
 - Mobile: themed banner now uses a theme-coloured offer strip on top with the art centred above the title (replaces the side-by-side layout).
