@@ -6239,3 +6239,42 @@ html .theme-hero-art.theme-hero-lantern { align-self: start !important; margin-t
 @media (prefers-reduced-motion: reduce) {
   .theme-hero-art svg, .art-rain path, .art-twinkle, .art-sway, .art-beat { animation: none !important; }
 }
+
+.product-sold-out-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #3b2415;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.product-card.is-sold-out .product-image {
+  filter: grayscale(0.7);
+  opacity: 0.6;
+}
+
+.add-button.add-button-sold-out {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--cocoa) 35%, transparent);
+  color: color-mix(in srgb, var(--cocoa) 70%, transparent);
+  pointer-events: none;
+}
+
+.product-sold-out-note {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f4e6e1;
+  color: #8a2f1f;
+  font-weight: 600;
+}
+
+.product-add-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

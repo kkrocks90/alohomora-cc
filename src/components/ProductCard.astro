@@ -13,6 +13,7 @@ interface Product {
   flavours: string[];
   featured?: boolean;
   customizable?: boolean;
+  inStock?: boolean;
 }
 
 interface Props {
@@ -23,11 +24,12 @@ interface Props {
 }
 
 const { product, image, index, hidden = false } = Astro.props;
+const soldOut = product.inStock === false;
 const productUrl = `${import.meta.env.BASE_URL}product/${product.id}/`;
 ---
 
 <article
-  class="product-card"
+  class:list={["product-card", { "is-sold-out": soldOut }]}
   data-product-id={product.id}
   hidden={hidden}
   data-product-name={product.name.toLowerCase()}
@@ -52,6 +54,7 @@ const productUrl = `${import.meta.env.BASE_URL}product/${product.id}/`;
         class="product-image"
       />
       <span class="product-tag">{product.tag}</span>
+      {soldOut && <span class="product-sold-out-badge">Out of stock</span>}
     </div>
   </a>
   <button class="wish-button" type="button" data-wish={product.id} data-wish-name={product.name} aria-pressed="false" aria-label={`Save ${product.name} to wishlist`}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8a4.5 4.5 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10z"></path></svg></button>
@@ -66,7 +69,9 @@ const productUrl = `${import.meta.env.BASE_URL}product/${product.id}/`;
         <strong data-price-now={product.price} data-product-tags={JSON.stringify([product.tag, ...(product.extraTags ?? [])])}>₹{product.price}</strong>
         {product.flavours.length > 0 && <span>{product.flavours.length} flavours</span>}
       </div>
-      <a class="add-button" href={productUrl}>Choose options <span aria-hidden="true">→</span></a>
+      {soldOut
+        ? <a class="add-button add-button-sold-out" href={productUrl}>Out of stock</a>
+        : <a class="add-button" href={productUrl}>Choose options <span aria-hidden="true">→</span></a>}
     </div>
   </div>
 </article>

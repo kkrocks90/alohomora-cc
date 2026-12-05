@@ -49,6 +49,7 @@ const productLd = [
   },
 ];
 const customizable = product.customizable !== false;
+const soldOut = (product as { inStock?: boolean }).inStock === false;
 ---
 
 <SiteLayout
@@ -149,13 +150,16 @@ const customizable = product.customizable !== false;
             </label>
           )}
           <div class="custom-fields" id="product-custom-fields" hidden></div>
+          {soldOut && <p class="product-sold-out-note">This product is currently out of stock. Please check back soon or message us.</p>}
           <button
             class="button button-primary product-add-button"
             type="button"
             data-add-to-cart={product.id}
-            aria-label={`Add to bag: ${product.name}`}
+            data-out-of-stock={soldOut ? "true" : undefined}
+            disabled={soldOut}
+            aria-label={soldOut ? `Out of stock: ${product.name}` : `Add to bag: ${product.name}`}
           >
-            Add to bag <span aria-hidden="true">+</span>
+            {soldOut ? "Out of stock" : <>Add to bag <span aria-hidden="true">+</span></>}
           </button>
         </form>
         <ul class="product-trust" aria-label="Why customers love us">

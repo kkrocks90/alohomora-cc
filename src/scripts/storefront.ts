@@ -52,7 +52,7 @@ if (customFieldsContainer && productAddButton) {
     })
     .catch((error: unknown) => console.error("Could not load the extra product fields.", error))
     .finally(() => {
-      productAddButton.disabled = false;
+      productAddButton.disabled = productAddButton.dataset.outOfStock === "true";
     });
 }
 
@@ -165,6 +165,7 @@ document.addEventListener("click", (event) => {
     const id = addButton.dataset.addToCart;
     const product = id ? productById.get(id) : undefined;
     if (!id || !product) throw new Error(`Unknown product in storefront: ${id ?? "missing id"}`);
+    if (product.inStock === false) return;
     const optionsForm = addButton.closest<HTMLFormElement>("#product-options-form");
     if (!optionsForm || !optionsForm.reportValidity()) return;
     const formData = new FormData(optionsForm);

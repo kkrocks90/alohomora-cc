@@ -15,6 +15,7 @@ interface CatalogueProduct {
   customizable?: boolean;
   active: boolean;
   season?: string;
+  inStock?: boolean;
 }
 
 interface Deps {
@@ -187,6 +188,7 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
     field<HTMLInputElement>("active").checked = true;
     field<HTMLInputElement>("customizable").checked = true;
     field<HTMLSelectElement>("season").value = "";
+    field<HTMLInputElement>("inStock").checked = true;
     heading.textContent = "Add a product";
     submit.textContent = "Add product";
     cancel.hidden = true;
@@ -207,6 +209,7 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
     field<HTMLInputElement>("customizable").checked = product.customizable !== false;
     field<HTMLInputElement>("active").checked = product.active;
     field<HTMLSelectElement>("season").value = product.season ?? "";
+    field<HTMLInputElement>("inStock").checked = product.inStock !== false;
     images = [...product.images];
   }
 
@@ -257,7 +260,7 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
       title.textContent = product.name;
       const meta = document.createElement("span");
       const photoCount = product.images.length;
-      meta.textContent = `₹${product.price} · ${product.tag} · ${photoCount} photo${photoCount === 1 ? "" : "s"}${product.season ? ` · Seasonal: ${product.season}` : ""}${product.active ? "" : " · Hidden"}`;
+      meta.textContent = `₹${product.price} · ${product.tag} · ${photoCount} photo${photoCount === 1 ? "" : "s"}${product.season ? ` · Seasonal: ${product.season}` : ""}${product.inStock === false ? " · Out of stock" : ""}${product.active ? "" : " · Hidden"}`;
       info.append(title, meta);
       const edit = document.createElement("button");
       edit.type = "button";
@@ -327,6 +330,7 @@ export function initProductsAdmin({ root, post, uploadImage, setStatus, reload, 
       customizable: field<HTMLInputElement>("customizable").checked,
       active: field<HTMLInputElement>("active").checked,
       season: field<HTMLSelectElement>("season").value,
+      inStock: field<HTMLInputElement>("inStock").checked,
     };
     submit.disabled = true;
     try {

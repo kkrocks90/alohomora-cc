@@ -83,6 +83,7 @@ export function rowToProduct(row) {
     featured: row.featured === 1,
     active: row.active === 1,
     season: row.season ?? "",
+    inStock: row.in_stock !== 0,
     sortOrder: row.sort_order,
   };
   const extraTags = parse(row.extra_tags);
@@ -91,6 +92,7 @@ export function rowToProduct(row) {
   if (row.weight) product.weight = row.weight;
   if (row.customizable === 0) product.customizable = false;
   if (!product.season) delete product.season;
+  if (product.inStock) delete product.inStock;
   return withImages(product);
 }
 
@@ -98,7 +100,7 @@ export async function loadAllProductRows(database) {
   const { results } = await database
     .prepare(
       `SELECT product_id, name, description, price, image, images, tag, extra_tags, pack_size, dimensions, weight, flavours,
-              featured, customizable, active, season, sort_order
+              featured, customizable, active, season, in_stock, sort_order
        FROM products ORDER BY sort_order, rowid`,
     )
     .all();

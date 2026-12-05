@@ -165,6 +165,7 @@ function validateOrder(body, storeLocation, customFields = []) {
     }
     const product = getProductById(item.id);
     if (!product) throw new Error("A product in your bag is no longer available.");
+    if (product.inStock === false) throw new Error(`${product.name} is out of stock. Please remove it from your bag.`);
     const wrapperLength = item.wrapper.trim().length;
     if (product.customizable === false ? item.wrapper !== "" : wrapperLength > 120) {
       throw new Error("Each product needs a valid quantity, any required flavour choice, and a wrapper description (3 to 120 characters).");
@@ -216,6 +217,7 @@ function validatePromoCart(body) {
     }
     const product = getProductById(item.id);
     if (!product) throw new Error("A product in your bag is no longer available.");
+    if (product.inStock === false) throw new Error(`${product.name} is out of stock. Please remove it from your bag.`);
     const flavour = typeof item.flavour === "string" && product.flavours.includes(item.flavour) ? item.flavour : "";
     return { product, unitPrice: unitPriceRupees(product, flavour), quantity: item.quantity };
   });

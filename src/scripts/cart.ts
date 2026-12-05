@@ -15,6 +15,7 @@ export interface Product {
   flavours: string[];
   featured?: boolean;
   customizable?: boolean;
+  inStock?: boolean;
 }
 
 export interface CartItem {
@@ -87,6 +88,7 @@ export function loadCart(): CartItem[] {
       item &&
       typeof item === "object" &&
       productById.has(item.id) &&
+      productById.get(item.id)!.inStock !== false &&
       Number.isInteger(item.quantity) &&
       item.quantity > 0 &&
       item.quantity <= 20 &&
