@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.73.0 - 2026-12-05
+
+- The storefront is now an installable Progressive Web App: web manifest, home-screen icons (incl. maskable), service worker with cached static files and an offline page. Pages stay network-first so content is always fresh; admin and ops are never cached.
+
 ## v1.72.1 - 2026-12-04
 
 - Admin: the product Duplicate action is now a compact copy icon next to Edit (also on mobile).
