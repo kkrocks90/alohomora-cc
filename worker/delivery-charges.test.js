@@ -36,7 +36,7 @@ test("Porter charges base plus extra km within the radius", () => {
 test("courier is used beyond the radius and priced by state and weight", () => {
   const same = calculateDeliveryCharge(on, { method: "delivery", distanceKm: 120, customerState: "tamil nadu", weightGrams: 1200 });
   assert.equal(same.kind, "courier");
-  assert.equal(same.rupees, 75 + 2 * 15);
+  assert.equal(same.rupees, 155 + 2 * 15);
   const other = calculateDeliveryCharge(on, { method: "delivery", distanceKm: 900, customerState: "Delhi", weightGrams: 500 });
   assert.equal(other.rupees, 120);
 });

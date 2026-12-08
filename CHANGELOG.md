@@ -5,6 +5,10 @@ All notable changes to Chocolate Circle are recorded here. The project follows
 
 For every release: add an entry below, bump `version` in `package.json`, commit, and tag `vX.Y.Z`.
 
+## v1.74.1 - 2026-12-08
+
+- Delivery charges: default store state is now Tamil Nadu and same-state courier is Rs 155 first 500 g + Rs 15 per extra 500 g, matching real courier slips.
+
 ## v1.74.0 - 2026-12-05
 
 - Out of stock: new **In stock** toggle on the admin product form. Out-of-stock products show an Out of stock badge and greyed photo on every listing (shop, home, wishlist, related), a disabled button on the product page, are dropped from saved bags, and are rejected at checkout by the Worker.

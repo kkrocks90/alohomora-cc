@@ -8,12 +8,12 @@ export const MAX_PREVIEW_WEIGHT_GRAMS = 20000;
 // All money values are whole rupees. Pickup is always free.
 export const DEFAULT_DELIVERY_SETTINGS = {
   enabled: false,
-  storeState: "",
+  storeState: "Tamil Nadu",
   defaultItemWeightGrams: 500,
   porter: { radiusKm: 30, baseFee: 48, includedKm: 1, perExtraKm: 10 },
   courier: {
     slabGrams: 500,
-    sameState: { firstSlabFee: 75, extraSlabFee: 15 },
+    sameState: { firstSlabFee: 155, extraSlabFee: 15 },
     otherState: { firstSlabFee: 120, extraSlabFee: 60 },
   },
 };
